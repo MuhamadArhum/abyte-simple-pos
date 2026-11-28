@@ -6,6 +6,8 @@ error_log
 *.bak
 *.sql
 !database/schema.sql
+!database/20261128_saved_orders.sql
+!database/20261128_order_types.sql
 .DS_Store
 Thumbs.db
 .vscode/

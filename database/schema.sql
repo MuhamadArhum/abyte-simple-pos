@@ -1,14 +1,10 @@
 -- ==========================================================================
---  Simple POS — database schema (MySQL 8.x)
---  Run:  mysql -u root -p < database/schema.sql
+--  Simple POS — database schema (MySQL 8 / MariaDB 10.11)
+--  Run:  mysql -u root -p DATABASE_NAME < database/schema.sql
 -- ==========================================================================
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
-
-CREATE DATABASE IF NOT EXISTS `abyte-simple-pos`
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE `abyte-simple-pos`;
 
 -- ------------------------------------------------------------------ users
 CREATE TABLE IF NOT EXISTS `users` (
@@ -19,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `created_at`   TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_users_email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------- menu_items
 CREATE TABLE IF NOT EXISTS `menu_items` (
@@ -32,7 +28,7 @@ CREATE TABLE IF NOT EXISTS `menu_items` (
   `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_menu_active` (`is_active`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------- shifts
 CREATE TABLE IF NOT EXISTS `shifts` (
@@ -48,22 +44,25 @@ CREATE TABLE IF NOT EXISTS `shifts` (
   KEY `idx_shifts_status` (`status`),
   KEY `fk_shifts_user` (`user_id`),
   CONSTRAINT `fk_shifts_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------- orders
 CREATE TABLE IF NOT EXISTS `orders` (
   `id`             INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `shift_id`       INT UNSIGNED DEFAULT NULL,
   `order_no`       VARCHAR(40) NOT NULL,
-  `payment_method` ENUM('CASH','CARD','ONLINE') NOT NULL DEFAULT 'CASH',
+  `payment_method` ENUM('CASH','CARD','ONLINE') DEFAULT NULL,
+  `order_type`     ENUM('DINE_IN','TAKEAWAY','DELIVERY') DEFAULT NULL,
   `total_amount`   DECIMAL(10,2) NOT NULL,
   `created_at`     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `paid_at`        DATETIME DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_orders_order_no` (`order_no`),
   KEY `idx_orders_created` (`created_at`),
+  KEY `idx_orders_paid` (`paid_at`),
   KEY `idx_orders_shift` (`shift_id`),
   CONSTRAINT `fk_orders_shift` FOREIGN KEY (`shift_id`) REFERENCES `shifts` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------- order_items
 CREATE TABLE IF NOT EXISTS `order_items` (
@@ -79,6 +78,6 @@ CREATE TABLE IF NOT EXISTS `order_items` (
   KEY `idx_order_items_item` (`item_id`),
   CONSTRAINT `fk_order_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_order_items_item`  FOREIGN KEY (`item_id`)  REFERENCES `menu_items` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

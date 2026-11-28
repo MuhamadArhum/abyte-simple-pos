@@ -1,0 +1,2 @@
+ALTER TABLE orders
+  ADD COLUMN order_type ENUM('DINE_IN','TAKEAWAY','DELIVERY') DEFAULT NULL AFTER payment_method;

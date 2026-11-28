@@ -42,41 +42,41 @@ require_once __DIR__ . '/includes/header.php';
     <div class="pos-card p-4">
       <div class="text-center mb-4">
         <span class="brand-mark mb-3"><i class="bi bi-shop"></i></span>
-        <span class="badge text-bg-primary auth-badge mb-2 d-block w-100"><i class="bi bi-person-plus me-1"></i>NEW ACCOUNT</span>
-        <h4 class="fw-bold mb-1">Create Account</h4>
-        <div class="text-muted small">POS system use karne ke liye account banayein</div>
+        <span class="badge text-bg-primary auth-badge mb-2 d-block w-100"><i class="bi bi-person-plus me-1"></i><?= ui('NEW ACCOUNT') ?></span>
+        <h4 class="fw-bold mb-1"><?= ui('Create Account') ?></h4>
+        <div class="text-muted small"><?= ui('Create an account to use the POS.') ?></div>
       </div>
 
       <?php if ($error !== ''): ?>
-        <div class="alert alert-danger py-2 small"><?= htmlspecialchars($error) ?></div>
+        <div class="alert alert-danger py-2 small"><?= ui($error) ?></div>
       <?php endif; ?>
       <?php if ($success !== ''): ?>
         <div class="alert alert-success py-2 small">
-          <?= htmlspecialchars($success) ?> <a href="login.php" class="fw-bold">Login here</a>
+          <?= ui($success) ?> <a href="login.php" class="fw-bold"><?= ui('Login here') ?></a>
         </div>
       <?php endif; ?>
 
       <form method="post">
         <?= csrf_field() ?>
         <div class="mb-3">
-          <label class="form-label fw-semibold">Full Name</label>
+          <label class="form-label fw-semibold"><?= ui('Full Name') ?></label>
           <input type="text" name="name" class="form-control" placeholder="Ali Raza" required autofocus>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-semibold">Email</label>
+          <label class="form-label fw-semibold"><?= ui('Email') ?></label>
           <input type="email" name="email" class="form-control" placeholder="ali@example.com" required>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-semibold">Password</label>
-          <input type="password" name="password" class="form-control" minlength="6" placeholder="Min. 6 characters" required>
+          <label class="form-label fw-semibold"><?= ui('Password') ?></label>
+          <input type="password" name="password" class="form-control" minlength="6" placeholder="<?= ui('Min. 6 characters') ?>" required>
         </div>
-        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold"><i class="bi bi-person-plus"></i> Create Account</button>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold"><i class="bi bi-person-plus"></i> <?= ui('Create Account') ?></button>
       </form>
 
       <hr class="my-4">
       <div class="text-center small">
-        <span class="text-muted">Already registered?</span>
-        <a href="login.php" class="fw-semibold text-decoration-none"><i class="bi bi-box-arrow-in-right"></i> Sign in</a>
+        <span class="text-muted"><?= ui('Already registered?') ?></span>
+        <a href="login.php" class="fw-semibold text-decoration-none"><i class="bi bi-box-arrow-in-right"></i> <?= ui('Sign in') ?></a>
       </div>
     </div>
   </div>

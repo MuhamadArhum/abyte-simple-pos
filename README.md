@@ -30,7 +30,7 @@ No framework, no Composer, no build step. Fast text-based food/item billing.
 ## Requirements
 
 - **PHP 8.3+** with `pdo_mysql`, `mbstring`, `openssl`, `json`
-- **MySQL 8+**
+- **MySQL 8+** or **MariaDB 10.11**
 - A web server (Apache/Nginx) **or** PHP's built-in server
 - Recommended local stack: **Laragon** / **XAMPP**
 
@@ -38,12 +38,13 @@ No framework, no Composer, no build step. Fast text-based food/item billing.
 
 ## Quick start
 
-1. **Create the database**
+1. **Create the database and import the schema**
 
    ```sh
-   mysql -u root -p < database/schema.sql
+   mysql -u root -p -e 'CREATE DATABASE IF NOT EXISTS `abyte-simple-pos` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+   mysql -u root -p abyte-simple-pos < database/schema.sql
    ```
-   (or create an empty DB named `abyte-simple-pos` and import `database/schema.sql`).
+   In phpMyAdmin, create or select the empty database before importing `database/schema.sql`.
 
 2. **Configure connection**
 
@@ -53,6 +54,7 @@ No framework, no Composer, no build step. Fast text-based food/item billing.
    Edit `config/db.php`:
    ```php
    $host = '127.0.0.1';
+   $port = '3306';
    $dbname = 'abyte-simple-pos';
    $username = 'root';
    $password = '';

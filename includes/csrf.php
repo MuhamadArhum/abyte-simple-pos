@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/language.php';
+
 // Simple CSRF protection (no external deps).
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -29,6 +31,6 @@ function csrf_check(): void
 {
     if (!csrf_verify()) {
         http_response_code(419);
-        die('Invalid or expired form token. Please go back and try again.');
+        die(ui('Invalid or expired form token. Please go back and try again.'));
     }
 }

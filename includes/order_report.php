@@ -27,7 +27,7 @@ function orderReportFilters(array $query): array
         $paymentMethod = '';
     }
 
-    $where = ['o.created_at >= ?', 'o.created_at <= ?'];
+    $where = ['o.paid_at >= ?', 'o.paid_at <= ?'];
     $params = [$fromDate . ' 00:00:00', $toDate . ' 23:59:59'];
     if ($shiftId > 0) {
         $where[] = 'o.shift_id = ?';

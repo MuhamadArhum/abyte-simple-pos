@@ -7,11 +7,11 @@ require_once __DIR__ . '/includes/order_report.php';
 
 ['whereSql' => $whereSql, 'params' => $params] = orderReportFilters($_GET);
 
-$sql = "SELECT o.id, o.order_no, o.created_at, o.shift_id, s.cashier_name, o.payment_method, o.total_amount
+$sql = "SELECT o.id, o.order_no, o.paid_at AS created_at, o.shift_id, s.cashier_name, o.payment_method, o.total_amount
         FROM orders o
         LEFT JOIN shifts s ON s.id = o.shift_id
         WHERE {$whereSql}
-        ORDER BY o.id DESC";
+        ORDER BY o.paid_at DESC, o.id DESC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $orders = $stmt->fetchAll();

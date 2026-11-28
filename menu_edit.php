@@ -31,9 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $priceRaw = trim((string) ($_POST['price'] ?? ''));
 
         if ($name === '') {
-            $error = 'Item name zaroori hai.';
+            $error = 'Enter an item name.';
         } elseif (!is_numeric($priceRaw) || (float) $priceRaw < 0) {
-            $error = 'Valid price enter karein.';
+            $error = 'Enter a valid price.';
         } else {
             $stmt = $pdo->prepare(
                 'UPDATE menu_items SET sku = ?, name = ?, category = ?, price = ? WHERE id = ? AND is_active = 1'
@@ -60,13 +60,13 @@ if (!$item) { header('Location: menu_import.php'); exit; }
 
 require_once __DIR__ . '/includes/header.php';
 ?>
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h3 class="mb-0 page-heading"><i class="bi bi-pencil-square me-2"></i>Edit Menu Item</h3>
-  <a href="menu_import.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to Menu</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0 page-heading"><i class="bi bi-pencil-square me-2"></i><?= ui('Edit Menu Item') ?></h3>
+  <a href="menu_import.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> <?= ui('Back to Menu') ?></a>
 </div>
 
 <?php if ($error !== ''): ?>
-  <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+  <div class="alert alert-danger"><?= ui($error) ?></div>
 <?php endif; ?>
 
 <div class="card card-body" style="max-width:640px;">
@@ -77,36 +77,36 @@ require_once __DIR__ . '/includes/header.php';
 
     <div class="row g-2">
       <div class="col-md-4">
-        <label class="form-label">SKU (Optional)</label>
+        <label class="form-label"><?= ui('SKU (Optional)') ?></label>
         <input type="text" name="sku" class="form-control" value="<?= htmlspecialchars((string) ($item['sku'] ?? '')) ?>" placeholder="D01">
       </div>
       <div class="col-md-8">
-        <label class="form-label">Item Name</label>
+        <label class="form-label"><?= ui('Item Name') ?></label>
         <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($item['name']) ?>" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Category</label>
+        <label class="form-label"><?= ui('Category') ?></label>
         <input type="text" name="category" class="form-control" value="<?= htmlspecialchars($item['category']) ?>" placeholder="Drinks">
       </div>
       <div class="col-md-6">
-        <label class="form-label">Price</label>
+        <label class="form-label"><?= ui('Price') ?></label>
         <input type="number" step="0.01" min="0" name="price" class="form-control" value="<?= number_format((float) $item['price'], 2, '.', '') ?>" required>
       </div>
     </div>
 
     <div class="d-flex justify-content-between align-items-center mt-3">
-      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save Changes</button>
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> <?= ui('Save Changes') ?></button>
     </div>
   </form>
 
   <hr>
 
-  <form method="post" onsubmit="return confirm('Is item ko remove karna chahte hain? (Order history safe rahega)');">
+  <form method="post" data-confirm="<?= ui('Remove this item?') ?>" onsubmit="return confirm(this.dataset.confirm);">
     <?= csrf_field() ?>
     <input type="hidden" name="action" value="delete">
     <input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
-    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash3"></i> Remove Item</button>
-    <span class="text-muted small ms-2">Item menu se hat jayega; purane orders safe rahenge.</span>
+    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash3"></i> <?= ui('Remove Item') ?></button>
+    <span class="text-muted small ms-2"><?= ui('Removing the item preserves its order history.') ?></span>
   </form>
 </div>
 
